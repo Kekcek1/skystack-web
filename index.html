@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="SKYSTACK — one-tap tower. Стройте бесконечную башню одним касанием. Работает на телефоне, планшете и компьютере, офлайн.">
+  <meta name="color-scheme" content="dark">
+  <meta name="application-name" content="SKYSTACK">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SKYSTACK">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SKYSTACK — one-tap tower">
+  <meta property="og:description" content="Один тап — один этаж. Бесконечная башня, 12 скинов и лидерборд. Работает офлайн на телефоне и компьютере.">
+  <meta property="og:image" content="assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SKYSTACK — one-tap tower">
+  <meta name="twitter:description" content="Один тап — один этаж. Бесконечная башня, 12 скинов и лидерборд.">
+  <meta name="twitter:image" content="assets/og-cover.png">
+  <title>SKYSTACK — one-tap tower</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/icons/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.53.85l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5Z" fill="currentColor"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4V4Zm10 0h6v6h-6V4ZM4 14h6v6H4v-6Zm10 0h6v6h-6v-6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v4a5 5 0 0 1-10 0V4Zm0 2H4v2a3 3 0 0 0 3 3m10-5h3v2a3 3 0 0 1-3 3M12 13v4m-4 3h8m-7-3h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.23.59.78 1 1.42 1H21a2 2 0 1 1 0 4h-.09c-.64 0-1.19.41-1.51 1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9a2.6 2.6 0 1 1 4.1 2.15c-.95.66-1.6 1.15-1.6 2.35" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 6 9 12l5.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sound-on" viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9H5Z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7m2.5-9.5a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9H5Z" fill="currentColor"/><path d="m16.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-install" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5 14 9l6.5 2-6.5 2-2 6.5-2-6.5L3.5 11 10 9l2-6.5Z" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<noscript><div class="noscript">Для игры нужен JavaScript. Включите его и обновите страницу.<br>JavaScript is required to play. Enable it and reload.</div></noscript>
+
+<div id="app" data-screen="menu">
+  <canvas id="scene" aria-label="SKYSTACK game field" role="img"></canvas>
+  <div class="ambient" aria-hidden="true">
+    <span class="aurora aurora--a"></span>
+    <span class="aurora aurora--b"></span>
+    <span class="aurora aurora--c"></span>
+    <span class="vignette"></span>
+  </div>
+  <div class="pointer-glow" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <button class="icon-btn topbar__back" id="btn-back" type="button" aria-label="Назад" hidden>
+      <svg class="icon"><use href="#i-back"></use></svg>
+    </button>
+    <a class="brand-mini" id="brand-home" href="#" aria-label="SKYSTACK — в меню">
+      <span>SKY</span><b>STACK</b>
+    </a>
+    <div class="topbar__actions">
+      <div class="coin-pill" id="coin-pill" title="Монеты">
+        <span class="coin-dot" aria-hidden="true"></span>
+        <span id="coin-value">0</span>
+        <span class="sr-only" data-i18n="coins">Монеты</span>
+      </div>
+      <button class="icon-btn" id="btn-sound" type="button" aria-pressed="true" aria-label="Звук">
+        <svg class="icon icon-sound-on"><use href="#i-sound-on"></use></svg>
+        <svg class="icon icon-sound-off"><use href="#i-sound-off"></use></svg>
+      </button>
+      <button class="icon-btn" id="btn-fullscreen" type="button" aria-label="Полный экран">
+        <svg class="icon"><use href="#i-full"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="screens" id="screens">
+    <!-- MENU -->
+    <section class="screen screen--menu is-active" id="screen-menu" aria-labelledby="logo-title">
+      <div class="shell shell--menu">
+        <div class="menu-card glass">
+          <div class="menu-main">
+            <p class="eyebrow" data-i18n="tagline">ОДИН ТАП · БЕСКОНЕЧНАЯ БАШНЯ</p>
+            <h1 class="logo" id="logo-title" aria-label="SKYSTACK"><span class="logo__sky">SKY</span><span class="logo__stack">STACK</span></h1>
+            <p class="menu-lead" data-i18n="menu_lead">Ставьте блоки, ловите идеальные стыки и стройте башню выше облаков.</p>
+
+            <div class="menu-stats" id="menu-stats">
+              <div class="stat-chip"><span data-i18n="best">Рекорд</span><b id="menu-best">0</b></div>
+              <div class="stat-chip"><span data-i18n="best_streak">Серия</span><b id="menu-streak">0</b></div>
+              <div class="stat-chip"><span data-i18n="runs">Забеги</span><b id="menu-games">0</b></div>
+            </div>
+
+            <button class="btn btn--play btn--hero" id="btn-play" type="button">
+              <span class="btn__icon"><svg class="icon"><use href="#i-play"></use></svg></span>
+              <span data-i18n="play">ИГРАТЬ</span>
+              <span class="btn__key" aria-hidden="true">Space</span>
+            </button>
+            <p class="menu-hint" id="menu-hint" data-i18n="first_run">Нажмите «Играть», чтобы начать</p>
+          </div>
+
+          <aside class="menu-side">
+            <div class="last-run" id="last-run">
+              <span class="label" data-i18n="last_run">Последний забег</span>
+              <strong id="menu-last-score">—</strong>
+              <small id="menu-last-meta"></small>
+            </div>
+            <nav class="menu-nav" aria-label="Разделы">
+              <button class="nav-btn" id="btn-skins" type="button">
+                <span class="nav-btn__ico nav-btn__ico--accent"><svg class="icon"><use href="#i-grid"></use></svg></span>
+                <span class="nav-btn__text"><b data-i18n="skins">Скины</b><small id="skins-count">1 / 12</small></span>
+                <svg class="icon nav-btn__arrow"><use href="#i-arrow"></use></svg>
+              </button>
+              <button class="nav-btn" id="btn-leaders" type="button">
+                <span class="nav-btn__ico nav-btn__ico--gold"><svg class="icon"><use href="#i-trophy"></use></svg></span>
+                <span class="nav-btn__text"><b data-i18n="leaders">Лидеры</b><small id="leaders-count">TOP 10</small></span>
+                <svg class="icon nav-btn__arrow"><use href="#i-arrow"></use></svg>
+              </button>
+              <button class="nav-btn" id="btn-howto" type="button">
+                <span class="nav-btn__ico"><svg class="icon"><use href="#i-help"></use></svg></span>
+                <span class="nav-btn__text"><b data-i18n="how_to_play">Как играть</b><small data-i18n="howto_short">Правила и клавиши</small></span>
+                <svg class="icon nav-btn__arrow"><use href="#i-arrow"></use></svg>
+              </button>
+              <button class="nav-btn" id="btn-settings" type="button">
+                <span class="nav-btn__ico"><svg class="icon"><use href="#i-settings"></use></svg></span>
+                <span class="nav-btn__text"><b data-i18n="settings">Настройки</b><small data-i18n="settings_short">Звук, язык, экран</small></span>
+                <svg class="icon nav-btn__arrow"><use href="#i-arrow"></use></svg>
+              </button>
+            </nav>
+          </aside>
+        </div>
+
+        <footer class="menu-footer">
+          <span data-i18n="menu_footer">SKYSTACK · WEB</span>
+          <span class="dot" aria-hidden="true">·</span>
+          <a href="privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Конфиденциальность</a>
+          <button class="linklike" id="btn-install-menu" type="button" data-i18n="install_app" hidden>Установить приложение</button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- SKINS -->
+    <section class="screen screen--list" id="screen-skins" aria-labelledby="skins-title">
+      <div class="shell shell--list">
+        <header class="screen-head">
+          <div>
+            <p class="eyebrow" data-i18n="collection">КОЛЛЕКЦИЯ</p>
+            <h2 id="skins-title" data-i18n="title_skins">СКИНЫ</h2>
+            <p class="screen-sub" data-i18n="skin_store_hint">Смотрите рекламу или тратьте монеты</p>
+          </div>
+          <div class="balance" aria-live="polite">
+            <span class="coin-dot" aria-hidden="true"></span>
+            <b id="skins-coins">0</b>
+            <span class="sr-only" data-i18n="coins">Монеты</span>
+          </div>
+        </header>
+
+        <div class="skin-grid" id="skin-grid"></div>
+
+        <p class="tiny-foot" data-i18n="ads_footer">v1.2 · реклама делает игру бесплатной</p>
+      </div>
+    </section>
+
+    <!-- LEADERS -->
+    <section class="screen screen--list" id="screen-leaders" aria-labelledby="leaders-title">
+      <div class="shell shell--list shell--narrow">
+        <header class="screen-head">
+          <div>
+            <p class="eyebrow" data-i18n="stats">СТАТИСТИКА</p>
+            <h2 id="leaders-title" data-i18n="title_leaders">ЛИДЕРБОРД</h2>
+            <p class="screen-sub" id="board-subtitle" data-i18n="local_leaderboard">ВАШИ ЛУЧШИЕ ЗАБЕГИ</p>
+          </div>
+          <div class="best-badge" title="Рекорд">
+            <span data-i18n="best">Рекорд</span>
+            <b id="leaders-best">0</b>
+          </div>
+        </header>
+
+        <div class="tabs" id="tabs" role="tablist" aria-label="Тип таблицы">
+          <button class="tab is-active" id="tab-local" type="button" role="tab" aria-selected="true" data-i18n="local_tab">ЛОКАЛЬНЫЙ</button>
+          <button class="tab" id="tab-global" type="button" role="tab" aria-selected="false" data-i18n="global_tab">ГЛОБАЛЬНЫЙ</button>
+          <span class="tab__slider" aria-hidden="true"></span>
+        </div>
+
+        <div class="board glass" id="board-panel">
+          <div class="board-view" id="board-local">
+            <div class="board-head" aria-hidden="true">
+              <span>#</span><span data-i18n="player">Игрок</span><span data-i18n="score">Очки</span>
+            </div>
+            <ol class="board-rows" id="local-rows"></ol>
+            <div class="empty-state" id="local-empty" hidden>
+              <span class="empty-state__spark"><svg class="icon"><use href="#i-spark"></use></svg></span>
+              <p data-i18n="leaderboard_empty">Сыграйте забег — таблица заполнится</p>
+              <button class="btn btn--gold btn--sm" id="btn-empty-play" type="button" data-i18n="play">ИГРАТЬ</button>
+            </div>
+          </div>
+
+          <div class="board-view" id="board-global" hidden>
+            <div class="board-head" aria-hidden="true">
+              <span>#</span><span data-i18n="player">Игрок</span><span data-i18n="score">Очки</span>
+            </div>
+            <div class="board-loading" id="global-loading" hidden>
+              <span class="spinner" aria-hidden="true"></span>
+              <p data-i18n="global_loading">Загрузка глобальных результатов…</p>
+            </div>
+            <ol class="board-rows" id="global-rows"></ol>
+            <div class="empty-state" id="global-disconnected" hidden>
+              <span class="empty-state__spark"><svg class="icon"><use href="#i-spark"></use></svg></span>
+              <h3 data-i18n="global_not_connected">ГЛОБАЛЬНЫЙ ЛИДЕРБОРД ВЫКЛЮЧЕН</h3>
+              <p data-i18n="global_not_connected_hint">Запустите игру через start.cmd (Node) или разверните server.mjs — тогда результаты станут общими.</p>
+            </div>
+            <div class="empty-state" id="global-empty" hidden>
+              <span class="empty-state__spark"><svg class="icon"><use href="#i-spark"></use></svg></span>
+              <p data-i18n="global_empty">Пока нет результатов. Будьте первым!</p>
+            </div>
+            <div class="empty-state" id="global-error" hidden>
+              <span class="empty-state__spark"><svg class="icon"><use href="#i-refresh"></use></svg></span>
+              <p data-i18n="global_error">Нет связи. Попробуйте ещё раз.</p>
+              <button class="btn btn--outline btn--sm" id="btn-global-retry" type="button" data-i18n="global_retry">ПОВТОРИТЬ</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="board-footer">
+          <span id="global-total" class="board-total"></span>
+          <button class="btn btn--play btn--sm" id="btn-board-play" type="button">
+            <span class="btn__icon"><svg class="icon"><use href="#i-play"></use></svg></span>
+            <span data-i18n="play">ИГРАТЬ</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME OVER -->
+    <section class="screen screen--over" id="screen-over" aria-labelledby="over-title">
+      <div class="over-card glass" id="over-card">
+        <p class="overline" id="over-title" data-i18n="game_over">БАШНЯ РУХНУЛА</p>
+        <div class="record-badge" id="over-record" hidden>
+          <svg class="icon"><use href="#i-spark"></use></svg>
+          <span data-i18n="new_record">НОВЫЙ РЕКОРД</span>
+        </div>
+        <span class="label" data-i18n="score">ОЧКИ</span>
+        <div class="over-score" id="over-score">0</div>
+        <div class="over-best"><span data-i18n="best">РЕКОРД</span><b id="over-best">0</b></div>
+        <div class="over-stats">
+          <span><span data-i18n="best_streak">Серия</span> <b id="over-streak">×0</b></span>
+          <span id="over-global" hidden></span>
+        </div>
+        <div class="reward-line">
+          <span class="coin-dot" aria-hidden="true"></span>
+          <b id="over-coins">+0</b>
+          <span id="over-coins-label">монет</span>
+        </div>
+        <button class="btn btn--gold btn--wide" id="btn-double" type="button">
+          <span class="btn__icon"><svg class="icon"><use href="#i-play"></use></svg></span>
+          <span><span data-i18n="double_coins">УДВОИТЬ МОНЕТЫ</span><small class="btn__sub" data-i18n="double_coins_hint">за демо-рекламу</small></span>
+        </button>
+        <button class="btn btn--play btn--wide" id="btn-retry" type="button">
+          <span class="btn__icon"><svg class="icon"><use href="#i-play"></use></svg></span>
+          <span data-i18n="retry">ЕЩЁ РАЗ</span>
+        </button>
+        <button class="btn btn--ghost btn--wide" id="btn-over-menu" type="button" data-i18n="menu">В МЕНЮ</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- HUD -->
+  <div class="hud" id="hud" aria-hidden="true">
+    <div class="hud-score-wrap">
+      <div class="hud-score" id="hud-score">0</div>
+      <div class="hud-best"><span data-i18n="best">РЕКОРД</span> <b id="hud-best">0</b></div>
+    </div>
+    <div class="combo-badge" id="combo-badge" hidden>
+      <svg class="icon"><use href="#i-spark"></use></svg>
+      <span id="combo-text">ИДЕАЛЬНО</span>
+    </div>
+    <button class="icon-btn hud-pause" id="btn-pause" type="button" aria-label="Пауза">
+      <svg class="icon"><use href="#i-pause"></use></svg>
+    </button>
+    <p class="game-hint" id="game-hint"></p>
+  </div>
+
+  <!-- PAUSE -->
+  <div class="overlay pause-overlay" id="pause-overlay" aria-hidden="true">
+    <div class="pause-card glass" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <p class="overline" id="pause-title" data-i18n="paused">ИГРА НА ПАУЗЕ</p>
+      <div class="pause-score"><span data-i18n="score">ОЧКИ</span><b id="pause-score">0</b></div>
+      <button class="btn btn--play btn--wide" id="btn-resume" type="button">
+        <span class="btn__icon"><svg class="icon"><use href="#i-play"></use></svg></span>
+        <span data-i18n="resume">ПРОДОЛЖИТЬ</span>
+      </button>
+      <button class="btn btn--outline btn--wide" id="btn-restart" type="button" data-i18n="restart">ЗАНОВО</button>
+      <button class="btn btn--ghost btn--wide" id="btn-pause-menu" type="button" data-i18n="menu">В МЕНЮ</button>
+    </div>
+  </div>
+
+  <!-- SKIN DIALOG -->
+  <div class="modal" id="modal-skin" aria-hidden="true">
+    <div class="modal__backdrop" data-close="skin"></div>
+    <div class="modal__panel skin-dialog" id="skin-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="skin-dialog-title">
+      <button class="icon-btn modal__close" type="button" data-close="skin" aria-label="Закрыть">
+        <svg class="icon"><use href="#i-close"></use></svg>
+      </button>
+      <div class="skin-dialog__preview">
+        <canvas id="skin-dialog-canvas" width="360" height="150" aria-hidden="true"></canvas>
+        <span class="preview-badge" id="skin-dialog-badge">AD</span>
+      </div>
+      <h3 id="skin-dialog-title">UNLOCK</h3>
+      <p class="skin-dialog__desc" id="skin-dialog-desc"></p>
+      <p class="skin-dialog__price" id="skin-dialog-price"></p>
+      <div class="modal-actions">
+        <button class="btn btn--gold btn--wide" id="btn-skin-ad" type="button">
+          <span data-i18n="watch_ad">СМОТРЕТЬ РЕКЛАМУ</span>
+          <span class="demo-tag" data-i18n="demo_tag">ДЕМО</span>
+        </button>
+        <button class="btn btn--outline btn--wide" id="btn-skin-coins" type="button"></button>
+        <button class="linklike" type="button" data-close="skin" data-i18n="cancel">ОТМЕНА</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="modal" id="modal-settings" aria-hidden="true">
+    <div class="modal__backdrop" data-close="settings"></div>
+    <div class="modal__panel settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <button class="icon-btn modal__close" type="button" data-close="settings" aria-label="Закрыть">
+        <svg class="icon"><use href="#i-close"></use></svg>
+      </button>
+      <h3 id="settings-title" data-i18n="settings">НАСТРОЙКИ</h3>
+
+      <div class="settings-list">
+        <div class="setting-row">
+          <div class="setting-copy"><b data-i18n="sound">Звук</b><small data-i18n="sound_hint">Эффекты касаний и идеальных блоков</small></div>
+          <button class="switch" id="set-sound" type="button" role="switch" aria-checked="true"><span></span></button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-copy"><b data-i18n="vibration">Вибрация</b><small data-i18n="vibration_hint">Короткий отклик на телефоне</small></div>
+          <button class="switch" id="set-vib" type="button" role="switch" aria-checked="true"><span></span></button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-copy"><b data-i18n="motion">Меньше анимации</b><small data-i18n="motion_hint">Спокойный фон и без тряски</small></div>
+          <button class="switch" id="set-motion" type="button" role="switch" aria-checked="false"><span></span></button>
+        </div>
+        <div class="setting-row setting-row--stack">
+          <div class="setting-copy"><b data-i18n="language">Язык</b></div>
+          <div class="segmented" id="set-lang" role="group" aria-label="Язык">
+            <button type="button" data-lang="auto" data-i18n="language_auto">Авто</button>
+            <button type="button" data-lang="ru">RU</button>
+            <button type="button" data-lang="en">EN</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-copy"><b data-i18n="fullscreen">Полный экран</b><small data-i18n="fullscreen_hint">Скрыть панели браузера</small></div>
+          <button class="btn btn--outline btn--sm" id="set-fullscreen" type="button" data-i18n="enable">Включить</button>
+        </div>
+        <div class="setting-row" id="install-row" hidden>
+          <div class="setting-copy"><b data-i18n="install_app">Установить приложение</b><small data-i18n="install_hint">Работает без интернета</small></div>
+          <button class="btn btn--outline btn--sm" id="set-install" type="button" data-i18n="install">Установить</button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-copy"><b data-i18n="privacy">Конфиденциальность</b><small data-i18n="privacy_hint">Данные хранятся на устройстве</small></div>
+          <a class="btn btn--outline btn--sm" href="privacy.html" target="_blank" rel="noopener" data-i18n="open">Открыть</a>
+        </div>
+      </div>
+
+      <div class="settings-foot">
+        <button class="linklike danger" id="btn-reset" type="button" data-i18n="reset_progress">Сбросить прогресс</button>
+        <span class="version">SKYSTACK web v1.2.0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW TO PLAY -->
+  <div class="modal" id="modal-howto" aria-hidden="true">
+    <div class="modal__backdrop" data-close="howto"></div>
+    <div class="modal__panel howto" role="dialog" aria-modal="true" aria-labelledby="howto-title">
+      <button class="icon-btn modal__close" type="button" data-close="howto" aria-label="Закрыть">
+        <svg class="icon"><use href="#i-close"></use></svg>
+      </button>
+      <h3 id="howto-title" data-i18n="how_to_play">КАК ИГРАТЬ</h3>
+      <ol class="howto-list">
+        <li><span>1</span><p data-i18n="howto_1">Блок ездит над башней. Коснитесь экрана, кликните или нажмите пробел, чтобы поставить его.</p></li>
+        <li><span>2</span><p data-i18n="howto_2">Чем точнее стык, тем больше очков. Идеальные блоки не обрезаются и дают серию.</p></li>
+        <li><span>3</span><p data-i18n="howto_3">4 и 8 идеальных подряд расширяют платформу — башню можно восстановить.</p></li>
+        <li><span>4</span><p data-i18n="howto_4">Монеты за забег открывают новые скины. Серия и рекорд сохраняются на устройстве.</p></li>
+      </ol>
+      <div class="key-list">
+        <span><kbd>Space</kbd><span data-i18n="key_drop">поставить блок</span></span>
+        <span><kbd>Esc</kbd><span data-i18n="key_pause">пауза / назад</span></span>
+        <span><kbd>M</kbd><span data-i18n="key_mute">звук</span></span>
+      </div>
+      <button class="btn btn--play btn--wide" type="button" data-close="howto" data-i18n="got_it">ПОНЯТНО</button>
+    </div>
+  </div>
+
+  <!-- DEMO REWARDED AD -->
+  <div class="ad-overlay" id="ad-overlay" aria-hidden="true">
+    <div class="ad-card glass" role="dialog" aria-modal="true" aria-labelledby="ad-title">
+      <div class="ad-top">
+        <span class="demo-tag demo-tag--lg" data-i18n="demo_tag">ДЕМО</span>
+        <button class="icon-btn" id="btn-ad-close" type="button" aria-label="Закрыть">
+          <svg class="icon"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="ad-visual" aria-hidden="true">
+        <span class="ad-block ad-block--1"></span>
+        <span class="ad-block ad-block--2"></span>
+        <span class="ad-block ad-block--3"></span>
+        <span class="ad-spark"><svg class="icon"><use href="#i-spark"></use></svg></span>
+        <span class="ad-brand">SKY<b>STACK</b></span>
+      </div>
+      <h3 id="ad-title" data-i18n="ad_demo_title">ДЕМО-РЕКЛАМА</h3>
+      <p data-i18n="ad_demo_text">В Android-версии здесь показывается AdMob. В вебе рекламный SDK не подключён — это демонстрация награды.</p>
+      <div class="ad-progress"><span id="ad-progress-bar"></span></div>
+      <p class="ad-countdown" id="ad-countdown">Награда через 3…</p>
+      <button class="btn btn--gold btn--wide is-disabled" id="btn-ad-claim" type="button" disabled data-i18n="ad_claim">ПОЛУЧИТЬ НАГРАДУ</button>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+  <div class="rotate-note" id="rotate-note" aria-hidden="true">
+    <span>↻</span>
+    <p data-i18n="rotate_hint">Поверните телефон для удобства</p>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/skins.js"></script>
+<script src="js/render.js"></script>
+<script src="js/store.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ads.js"></script>
+<script src="js/remote.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

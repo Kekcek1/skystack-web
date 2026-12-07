@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="robots" content="index,follow">
+  <title>SKYSTACK — конфиденциальность / privacy</title>
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="stylesheet" href="css/privacy.css">
+</head>
+<body>
+  <main class="doc">
+    <header class="doc-head">
+      <a class="doc-brand" href="index.html"><span>SKY</span><b>STACK</b></a>
+      <a class="doc-back" href="index.html">← Назад в игру / Back to game</a>
+    </header>
+
+    <article class="card" lang="ru">
+      <p class="kicker">ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ</p>
+      <h1>SKYSTACK в браузере</h1>
+      <p class="updated">Обновлено: 11 ноября 2026</p>
+
+      <p>SKYSTACK — статическая браузерная игра. В ней нет аккаунтов, рекламных SDK,
+      аналитики и сторонних трекеров. Играть можно без интернета.</p>
+
+      <h2>Какие данные хранятся</h2>
+      <p>Игра использует <b>localStorage</b> вашего браузера, чтобы сохранить:</p>
+      <ul>
+        <li>рекорд, число забегов, лучшую серию;</li>
+        <li>монеты, открытые скины и выбранный скин;</li>
+        <li>локальный топ-10 забегов (счёт, серия, дата);</li>
+        <li>настройки звука, вибрации, языка и анимации;</li>
+        <li>анонимный ник вида <code>SKY-123456</code>, созданный случайно.</li>
+      </ul>
+      <p>Эти данные остаются на устройстве. Их можно удалить кнопкой «Сбросить прогресс»
+      в настройках или очисткой данных сайта в браузере.</p>
+
+      <h2>Реклама</h2>
+      <p>В веб-версии реальная реклама не показывается. Кнопки «Смотреть рекламу»
+      открывают локальную демонстрацию награды: она не делает сетевых запросов
+      и ничего не собирает. В Android-версии проекта используется Google AdMob;
+      к этой веб-странице AdMob не подключён.</p>
+
+      <h2>Глобальный лидерборд</h2>
+      <p>Если игру запустить вместе с локальным сервером (<code>start.cmd</code> / <code>server.mjs</code>),
+      можно включить общий топ. В этом случае на этот сервер отправляются только
+      случайный ник и счёт. Сервер хранит ник, счёт и время отправки. IP-адреса
+      приложением не сохраняются. Если сервер не подключён, глобальные запросы не выполняются.</p>
+
+      <h2>Cookies и аналитика</h2>
+      <p>Игра не устанавливает cookies, не использует рекламные идентификаторы,
+      не подключает системы аналитики и не передаёт данные третьим лицам.
+      Хостинг-провайдер, если вы размещаете игру в интернете, может вести
+      стандартные журналы доступа согласно своей политике.</p>
+
+      <h2>Дети</h2>
+      <p>Игра не требует личных данных и одинаково подходит для любого возраста.
+      Ник генерируется случайно и не связан с личностью игрока.</p>
+
+      <h2>Изменения</h2>
+      <p>При изменении механики данных обновляется эта страница и дата вверху.
+      Актуальная версия всегда лежит рядом с игрой.</p>
+    </article>
+
+    <article class="card" lang="en">
+      <p class="kicker">PRIVACY POLICY</p>
+      <h1>SKYSTACK in the browser</h1>
+      <p class="updated">Updated: 11 November 2026</p>
+
+      <p>SKYSTACK is a static browser game. It has no accounts, ad SDKs, analytics
+      or third-party trackers. It works offline.</p>
+
+      <h2>What is stored</h2>
+      <p>The game uses your browser's <b>localStorage</b> to keep:</p>
+      <ul>
+        <li>best score, run count and best streak;</li>
+        <li>coins, unlocked skins and the selected skin;</li>
+        <li>your local top-10 runs (score, streak, date);</li>
+        <li>sound, vibration, language and motion preferences;</li>
+        <li>a random anonymous nickname such as <code>SKY-123456</code>.</li>
+      </ul>
+      <p>This data stays on your device. You can delete it with “Reset progress”
+      in Settings or by clearing site data in your browser.</p>
+
+      <h2>Advertising</h2>
+      <p>The web build shows no real advertising. “Watch ad” buttons open a local
+      reward demonstration with no network requests and no data collection.
+      The Android version of the project uses Google AdMob; AdMob is not connected
+      to this web page.</p>
+
+      <h2>Global leaderboard</h2>
+      <p>When the game is run with the bundled local server (<code>start.cmd</code> /
+      <code>server.mjs</code>), an optional shared leaderboard can be enabled. It sends
+      only your random nickname and score. The server stores the nickname, score and
+      submission time. The app does not store IP addresses. If no server is connected,
+      no global requests are made.</p>
+
+      <h2>Cookies and analytics</h2>
+      <p>The game sets no cookies, uses no advertising identifiers, includes no analytics
+      and does not share data with third parties. A hosting provider may keep standard
+      access logs under its own policy if you publish the game online.</p>
+
+      <h2>Children</h2>
+      <p>The game requires no personal data and is suitable for all ages. The nickname
+      is randomly generated and is not linked to the player's identity.</p>
+
+      <h2>Changes</h2>
+      <p>If the data model changes, this page and the date above are updated.
+      The current version always ships next to the game.</p>
+    </article>
+
+    <footer class="doc-foot">
+      <span>SKYSTACK web v1.2.0</span>
+      <a href="index.html">Играть / Play</a>
+    </footer>
+  </main>
+</body>
+</html>
